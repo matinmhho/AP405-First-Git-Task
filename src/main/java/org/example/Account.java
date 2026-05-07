@@ -1,13 +1,13 @@
 package org.example;
 
 public abstract class Account {
-    private double balance;
-    private String name;
+    private String userName;
     private String password;
     private String accountID;
+    private double balance;
 
-    public Account(String name, String password, String accountID) {
-        this.name = name;
+    public Account(String userName, String password, String accountID) {
+        this.userName = userName;
         this.password = password;
         this.accountID = accountID;
     }
@@ -16,8 +16,8 @@ public abstract class Account {
         return balance;
     }
 
-    public String getName() {
-        return name;
+    public String getUserName() {
+        return userName;
     }
 
     public String getPassword() {
@@ -28,5 +28,8 @@ public abstract class Account {
         return accountID;
     }
 
+    public void deposit(double amount) {
+        this.balance += amount;
+    }
 
 }
