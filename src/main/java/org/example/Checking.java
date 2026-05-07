@@ -5,5 +5,11 @@ public class Checking extends Account{
         super(userName,password,accountID);
     }
 
-
+    @Override
+    public void withdraw(double amount) {
+        double balance = super.getBalance();
+        if(balance >= amount){
+            super.setBalance(balance - (amount + 500));
+        }
+    }
 }

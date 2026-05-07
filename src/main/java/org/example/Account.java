@@ -32,4 +32,8 @@ public abstract class Account {
         this.balance += amount;
     }
 
+    protected void setBalance(double balance) {
+        this.balance = balance;
+    }
+    public abstract void withdraw(double amount);
 }
