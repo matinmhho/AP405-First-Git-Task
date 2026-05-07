@@ -1,12 +1,12 @@
 package org.example;
 
 import java.util.Scanner;
-import java.util.Random;
 
 
 public class Main {
     static Account account;
     static Scanner sc = new Scanner(System.in);
+    static boolean accountCreated = false;
     public static void main(String[] args) {
 
         while (true) {
@@ -24,10 +24,8 @@ public class Main {
             int choice = sc.nextInt();
 
             switch (choice) {
-                case 1:createNewAccount();
-                    break;
-                case 2:
-                    break;
+                case 1:createNewAccount();break;
+                case 2:viewAccountBalance();break;
                 case 3:
                     break;
                 case 4:
@@ -42,8 +40,7 @@ public class Main {
     }
 
     public static void createNewAccount() {
-        Random rand = new Random();
-        String accountID = String.format("IR-%010d",(long)(rand.nextDouble() * 10_000_000_000L));
+        String accountID = String.format("IR-%010d",(long)(Math.random() * 10_000_000_000L));
         System.out.print("> Please enter your name: ");
         String name = sc.next();
         System.out.print("> please enter your password: ");
@@ -51,15 +48,34 @@ public class Main {
         System.out.print("> choose account type (1.saving - 2.checking) : ");
         int accTypeChoice = sc.nextInt();
 
-        if(password.matches("\\d{4}")) {
-            switch (accTypeChoice) {
-                case 1:account = new Saving(name,password,accountID);break;
-                case 2:account = new Checking(name,password,accountID);break;
-                default:System.out.println("you Entered invalid value for account type");
+        if(password.matches("\\d{4}") && (accTypeChoice == 1 ||  accTypeChoice == 2)) {
+            accountCreated = true;
+            if(accTypeChoice == 1){
+                account = new Saving(name,password,accountID);
+            }else{
+                account = new Checking(name,password,accountID);
             }
+            System.out.print("your accountID : "+accountID);
         }else{
-            System.out.println("you Entered invalid value for password");
+            System.out.println("you Entered invalid value for something");
         }
 
+    }
+
+    public static void viewAccountBalance() {
+        if(accountCreated){
+            System.out.print("Enter your account ID: ");
+            String accountID = sc.next();
+            System.out.print("Enter your account password: ");
+            String password = sc.next();
+            if(account.getAccountID().equals(accountID) && account.getPassword().equals(password)){
+                System.out.print("Your account balance = "+account.getBalance());
+            }else {
+                System.out.println("you Entered wrong value for something");
+            }
+
+        }else {
+            System.out.println("you must first create a new account");
+        }
     }
 }

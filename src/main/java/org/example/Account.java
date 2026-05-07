@@ -1,9 +1,9 @@
 package org.example;
 
 public abstract class Account {
-    private String userName;
-    private String password;
-    private String accountID;
+    private String userName = null;
+    private String password = null;
+    private String accountID = null;
     private double balance = 0;
 
     public Account(String userName, String password, String accountID) {
