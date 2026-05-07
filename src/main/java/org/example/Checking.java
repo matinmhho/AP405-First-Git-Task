@@ -6,12 +6,14 @@ public class Checking extends Account{
     }
 
     @Override
-    public void withdraw(double amount) {
+    public String withdraw(double amount) {
         double balance = super.getBalance();
-        if(balance >= (amount+500)){
-            super.setBalance(balance - (amount + 500));
+        double newBalance = balance - (amount+500);
+        if(newBalance > 0){
+            super.setBalance(newBalance);
+            return "success";
         }else {
-            System.out.println("Insufficient balance");
+            return "checking-failed";
         }
     }
 }

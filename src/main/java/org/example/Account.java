@@ -35,5 +35,5 @@ public abstract class Account {
     protected void setBalance(double balance) {
         this.balance = balance;
     }
-    public abstract void withdraw(double amount);
+    public abstract String withdraw(double amount);
 }

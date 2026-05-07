@@ -5,12 +5,14 @@ public class Saving extends Account{
         super(userName,password,accountID);
     }
 
-    public void withdraw(double amount){
+    public String withdraw(double amount){
         double balance = super.getBalance();
-        if(balance >= amount && (balance-amount) >= 1000){
-            super.setBalance(balance - amount);
+        double newBalance = balance - amount;
+        if(newBalance >= 1000){
+            super.setBalance(newBalance);
+            return "success";
         }else {
-            System.out.print("your balance will be less than 1000");
+            return "saving-failed";
         }
     }
 }

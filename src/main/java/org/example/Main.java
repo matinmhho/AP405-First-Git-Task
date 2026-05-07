@@ -91,6 +91,7 @@ public class Main {
         double amount = sc.nextDouble();
         if(amount > 0){
             account.deposit(amount);
+            System.out.print("your new balance = "+account.getBalance());
         }else{
             System.out.println("you Entered invalid value for amount");
         }
@@ -99,6 +100,11 @@ public class Main {
     public static void withdrawMoney() {
         System.out.print("Enter your amount to withdraw: ");
         double amount = sc.nextDouble();
-        account.withdraw(amount);
+        String newBalanceStatus = account.withdraw(amount);
+        if(newBalanceStatus.equals("saving-failed")){
+            System.out.println("your balance cannot be less than 1000");
+        }else  if(newBalanceStatus.equals("checking-failed")){
+            System.out.println("insufficient balance");
+        }
     }
 }
