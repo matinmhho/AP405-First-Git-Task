@@ -25,18 +25,37 @@ public class Main {
 
             switch (choice) {
                 case 1:createNewAccount();break;
-                case 2:viewAccountBalance();break;
-                case 3:
-                    break;
-                case 4:
-                    break;
-                case 5:
-                    System.exit(0);
-                default:
-                    System.out.println("you Entered invalid value");
+                case 2:accountActions("view");break;
+                case 3:accountActions("deposit");break;
+                case 4:accountActions("withdraw");break;
+                case 5: System.exit(0);break;
+                default: System.out.println("you Entered invalid value");
 
             }
         }
+    }
+
+    public static void accountActions(String action){
+        if(accountCreated){
+            System.out.println("-"+action+" section");
+            System.out.print("> Enter your account ID: ");
+            String accountID = sc.next();
+            System.out.print("> Enter your account password: ");
+            String password = sc.next();
+
+            if(account.getAccountID().equals(accountID) && account.getPassword().equals(password)){
+                switch(action){
+                    case "view":viewAccountBalance();break;
+                    case "deposit":depositMoney();break;
+                    default:System.out.println("wrong action");
+                }
+            }else {
+                System.out.println("you Entered wrong value for something");
+            }
+        }else {
+            System.out.println("you must first create a new account");
+        }
+
     }
 
     public static void createNewAccount() {
@@ -63,19 +82,16 @@ public class Main {
     }
 
     public static void viewAccountBalance() {
-        if(accountCreated){
-            System.out.print("Enter your account ID: ");
-            String accountID = sc.next();
-            System.out.print("Enter your account password: ");
-            String password = sc.next();
-            if(account.getAccountID().equals(accountID) && account.getPassword().equals(password)){
-                System.out.print("Your account balance = "+account.getBalance());
-            }else {
-                System.out.println("you Entered wrong value for something");
-            }
+        System.out.print("Your account balance = "+account.getBalance());
+    }
 
-        }else {
-            System.out.println("you must first create a new account");
+    public static void depositMoney() {
+        System.out.print("Enter your amount to deposit: ");
+        double amount = sc.nextDouble();
+        if(amount > 0){
+            account.deposit(amount);
+        }else{
+            System.out.println("you Entered invalid value for amount");
         }
     }
 }
