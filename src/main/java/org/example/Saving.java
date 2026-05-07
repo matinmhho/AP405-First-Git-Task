@@ -7,8 +7,10 @@ public class Saving extends Account{
 
     public void withdraw(double amount){
         double balance = super.getBalance();
-        if(balance >= amount && balance > 1000){
+        if(balance >= amount && (balance-amount) >= 1000){
             super.setBalance(balance - amount);
+        }else {
+            System.out.print("your balance will be less than 1000");
         }
     }
 }

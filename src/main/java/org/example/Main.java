@@ -37,7 +37,7 @@ public class Main {
 
     public static void accountActions(String action){
         if(accountCreated){
-            System.out.println("-"+action+" section");
+            System.out.println("-menu/"+action+" section");
             System.out.print("> Enter your account ID: ");
             String accountID = sc.next();
             System.out.print("> Enter your account password: ");
@@ -47,6 +47,7 @@ public class Main {
                 switch(action){
                     case "view":viewAccountBalance();break;
                     case "deposit":depositMoney();break;
+                    case "withdraw":withdrawMoney();break;
                     default:System.out.println("wrong action");
                 }
             }else {
@@ -93,5 +94,11 @@ public class Main {
         }else{
             System.out.println("you Entered invalid value for amount");
         }
+    }
+
+    public static void withdrawMoney() {
+        System.out.print("Enter your amount to withdraw: ");
+        double amount = sc.nextDouble();
+        account.withdraw(amount);
     }
 }
